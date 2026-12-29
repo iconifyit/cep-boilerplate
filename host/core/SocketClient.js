@@ -1,7 +1,6 @@
 
-var API_TOKEN  = 'hz99DPWitBbRAgnjTrtG3rEF',
-    ADDRESS    = 'api.remove.bg:443',
-    xENDPOINT  = '/v1.0/apps/photoshop?v=1.3',
+var API_TOKEN  = 'nonce',
+    ADDRESS    = 'api.somehost.com:443',
     ENDPOINT   = '/v1.0/account';
 
 var METHOD = "GET";
@@ -9,8 +8,6 @@ var METHOD = "GET";
 var LF = " \r\n";
 
 function debug(e) { alert(e) }
-
-// https://api.remove.bg:443/v1.0/apps/photoshop?v=1.3
 
 function SocketClient(method, address, endpoint, apiToken, success, error) {
 
@@ -27,8 +24,6 @@ function SocketClient(method, address, endpoint, apiToken, success, error) {
         this.conn.timeout = 20000;
 
         if (this.conn.open(this.address, 'UTF-8')) {
-
-            // $.writeln(this.conn);
 
             this[this.method.toLowerCase()].call(this);
             this.conn.close();
@@ -49,7 +44,7 @@ function SocketClient(method, address, endpoint, apiToken, success, error) {
 SocketClient.prototype.get = function() {
     this.write(
         "GET " + this.endpoint + " HTTP/1.1" + LF +
-        "Host : " + "api.remove.bg" + LF +
+        "Host : " + "api.somehost.com" + LF +
         "X-API-Key: " + this.apiToken + LF +
         "accept: */*"
     );
@@ -168,7 +163,7 @@ function testBridgeTalk() {
     }
 
     try {
-        loadUrl( 'https://api.remove.bg/v1.0/apps/photoshop?v=1.3', done );
+        loadUrl( 'https://api.somehost.com/v1.0/account?v=1.3', done );
     }
     catch(e) { alert(e) }
 }
